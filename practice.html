@@ -111,6 +111,7 @@ body[data-v=home] main{padding-top:0}
 @media(max-width:600px){header .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}header .row>*{flex:none}.row .gl-btn{padding:6px 12px;min-height:40px;font-size:14px}header .sub{display:none}}
 .focus{background:light-dark(#fdecec,#3a1d1f);border:2px solid #d1242f;border-radius:14px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.focus b{font-size:18px}.focus code{direction:ltr;unicode-bidi:isolate}.focus a{color:inherit;font-weight:700}
 .btn2{border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}.btn2:hover{border-color:#0b5cad}
+.flag{order:9;margin-inline-start:auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 14px/1.2 Rubik,sans-serif;min-height:34px;cursor:pointer}.flag.on{border-color:#d1242f;background:light-dark(#fdecec,#3a1d1f);color:light-dark(#b01d27,#ff9aa2)}
 </style>
 </head>
 <body>
@@ -131,7 +132,7 @@ body[data-v=home] main{padding-top:0}
  <div style="text-align:center;margin:-4px 0 16px"><button class="btn" id="resume" hidden></button></div>
  <div class="row">
   <label class="tg"><input type="checkbox" id="shuf"> ערבוב סדר השאלות</label>
-  <button class="btn ghost" id="redo">חזרה על הטעויות (<span id="wc">0</span>)</button>
+  <button class="btn ghost" id="redo">חזרה על הטעויות (<span id="wc">0</span>)</button><button class="btn ghost" id="flagged">🚩 שאלות שסימנתי (<span id="fc">0</span>)</button>
   <button class="btn ghost" id="reset">איפוס התקדמות</button>
  </div>
  <p class="note" id="resetMsg"></p>
@@ -942,7 +943,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wrongIds=()=>Q.filter(q=>q.n in S.ans&&S.ans[q.n]!==q.a).map(q=>q.n);
 function show(v){document.body.dataset.v=v;for(const id of['home','play','end'])$(id).hidden=id!==v;window.scrollTo(0,0)}
-function header(){const k=Object.keys(S.ans);$('hAns').textContent=k.length;$('hOk').textContent=k.filter(n=>S.ans[n]===byN[n].a).length;$('wc').textContent=wrongIds().length;$('redo').disabled=!wrongIds().length}
+function header(){const k=Object.keys(S.ans);$('hAns').textContent=k.length;$('hOk').textContent=k.filter(n=>S.ans[n]===byN[n].a).length;$('wc').textContent=wrongIds().length;$('redo').disabled=!wrongIds().length;$('fc').textContent=flagIds().length;$('flagged').disabled=!flagIds().length}
+const flagIds=()=>Q.filter(q=>(S.flags||{})[q.n]).map(q=>q.n);
 function home(){header();$('levels').innerHTML=LV.map(v=>{const qs=Q.filter(q=>!v.l||q.l===v.l);const ok=qs.filter(q=>S.ans[q.n]===q.a).length;return `<button class="lv lv${v.l}" data-l="${v.l}"><strong>${v.name} · ${qs.length}</strong><span>${v.d}</span><span>${ok} מתוך ${qs.length} נכונות</span><div class="bar"><i style="width:${Math.round(ok/qs.length*100)}%"></i></div></button>`}).join('');const rb=$('resume');rb.onclick=()=>{header();render();show('play')};if(S.ids&&S.ids.length&&S.i<S.ids.length){rb.hidden=false;rb.textContent=`▶ להמשיך מאיפה שעצרתי (שאלה ${S.i+1} מתוך ${S.ids.length})`}else rb.hidden=true;show('home')}
 function start(ids){if($('shuf').checked)ids=shuffle(ids.slice());S.ids=ids;S.i=0;S.picked=null;S.tpicked=null;S.stage='main';S.tres={};S.score=0;S.streak=0;S.res={};save();render();showFocus();show('play')}
 function qhtml(q,picked,twin){const done=picked!==null;let h='';
@@ -952,12 +954,12 @@ if(done){const r=picked===q.a;h+=`<div class="fb${r?'':' no'}" role="status"><h3
 function cpanel(n){return `<button class="cbtn" id="cb" aria-expanded="false">🔎 לאיזה מושג זה שייך?</button><div class="cpanel" id="cp" hidden>`+M[n].map(k=>{const g=G[k];return `<div><h4>${esc(g.h)}<small>${esc(g.en)} · ${esc(g.w)}</small></h4><p>${esc(g.d)}</p>${g.c?`<pre>${esc(g.c).replace(/&lt;i&gt;/g,'<i>').replace(/&lt;\/i&gt;/g,'</i>')}</pre>`:''}</div>`}).join('')+`<p style="margin:0"><a href="glossary.html">לכל דף המושגים ←</a></p></div>`}
 function render(){const q=byN[S.ids[S.i]];const t=P[q.n];const n=S.ids.length;$('pg').style.width=(S.i/n*100)+'%';$('pos').textContent=`${S.i+1} / ${n}`;$('sc').textContent=S.score;$('st').textContent=S.streak;
 const lvName=['','קלה','בינונית','קשה'][q.l];const tw=S.stage==='twin';
-let h=`<div class="meta"><span class="chip l${q.l}">${lvName}</span><span class="chip">${tw?'שאלת תרגול '+q.n+'ב':'שאלה '+q.n}</span><span class="chip">${esc(q.t)}</span></div>`;
+const fl=(S.flags||{})[q.n];let h=`<div class="meta"><button class="flag${fl?' on':''}" id="fl" aria-pressed="${!!fl}">${fl?'🚩 מסומנת לחזרה':'🏳️ לסמן לחזרה'}</button><span class="chip l${q.l}">${lvName}</span><span class="chip">${tw?'שאלת תרגול '+q.n+'ב':'שאלה '+q.n}</span><span class="chip">${esc(q.t)}</span></div>`;
 if(tw){h+=`<p class="note">אותו רעיון בדיוק, בשאלה חדשה. בואו נוודא שזה נקלט.</p><p class="qtext">${rich(t.q)}</p>`+cpanel(q.n)+qhtml(t,S.tpicked,true);
 if(S.tpicked!==null)h+=`<div class="next"><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
 else{h+=`<p class="qtext">${rich(q.q)}</p>`+cpanel(q.n)+qhtml(q,S.picked,false);
 if(S.picked!==null)h+=`<div class="next"><button class="btn2" id="tw">🔁 רוצה עוד שאלה דומה לתרגול?</button><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
-$('card').innerHTML=h;const tb=$('tw');if(tb)tb.onclick=goTwin;const nx=$('nx');if(nx)nx.focus()}
+$('card').innerHTML=h;const tb=$('tw');if(tb)tb.onclick=goTwin;$('fl').onclick=()=>{S.flags=S.flags||{};const n=S.ids[S.i];if(S.flags[n])delete S.flags[n];else S.flags[n]=1;save();header();render()};const nx=$('nx');if(nx)nx.focus()}
 function goTwin(){S.stage='twin';S.tpicked=null;save();render();window.scrollTo(0,0)}
 function cur(){return S.stage==='twin'?S.tpicked:S.picked}
 function pick(i){const q=byN[S.ids[S.i]];if(S.stage==='twin'){if(S.tpicked!==null)return;S.tpicked=i;const r=i===P[q.n].a;S.tres[q.n]=r;if(r){S.score+=5;S.streak++}else S.streak=0}else{if(S.picked!==null)return;S.picked=i;const r=i===q.a;S.ans[q.n]=i;S.res[q.n]=r;if(r){S.score+=10+Math.min(S.streak,5)*2;S.streak++}else S.streak=0}save();header();render()}
@@ -968,6 +970,7 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)r
 $('card').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(+o.dataset.i);if(e.target.id==='nx')next();const cb=e.target.closest('#cb');if(cb){const open=cb.getAttribute('aria-expanded')!=='true';cb.setAttribute('aria-expanded',open);$('cp').hidden=!open}});
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='Enter'&&cur()!==null&&e.target.id!=='home1'){e.preventDefault();next()}const k='12345'.indexOf(e.key);const cq=S.stage==='twin'?P[S.ids[S.i]]:byN[S.ids[S.i]];if(k>=0&&cur()===null&&k<cq.o.length)pick(k)});
 $('redo').onclick=()=>start(wrongIds());
+$('flagged').onclick=()=>start(flagIds());
 $('again').onclick=()=>start(S.lastWrong||[]);
 $('wl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start([+b.dataset.n])});
 $('home1').onclick=home;$('home2').onclick=home;
