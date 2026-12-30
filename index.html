@@ -28,11 +28,12 @@ a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .feat li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px 14px}
 .feat li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px;margin-top:1px}
 h3.sec{font-size:22px;margin:36px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--en)}
 .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;margin-bottom:12px}
 .c1 .ico{background:light-dark(#fff4c2,#3a3212)}.c2 .ico{background:light-dark(#fde2ea,#3a1a26)}.c3 .ico{background:light-dark(#dceafe,#14304f)}
+.c4 .ico{background:light-dark(#dcf5e3,#123a22)}
 .card h4{margin:0 0 6px;font-size:21px}
 .card p{margin:0 0 16px;color:var(--mute)}
 .go{margin-top:auto;font-weight:700;color:var(--en)}
@@ -57,7 +58,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
   </div>
   <ul class="feat">
    <li>עונים ורואים מיד אם צדקתם, עם הסבר מלא לכל תשובה.</li>
-   <li>אחרי כל שאלה יש שאלת תרגול תאומה על אותו רעיון בדיוק.</li>
+   <li>רוצים עוד? אחרי כל שאלה אפשר לבחור שאלת תרגול דומה על אותו רעיון.</li>
+   <li>אפשר לתרגל לפי נושא: בוחרים מושג, ומקבלים רק את השאלות שלו.</li>
    <li>כפתור "לאיזה מושג זה שייך?" פותח את ההסבר של המושג.</li>
    <li>ההתקדמות נשמרת, ואפשר לחזור רק על הטעויות.</li>
   </ul>
@@ -65,7 +67,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 
  <h3 class="sec">עוד כלים שעוזרים לזכור</h3>
  <div class="grid">
-  <a class="card c1" href="important.html"><div class="ico">⭐</div><h4>מושגים חשובים</h4><p>83 המושגים שמופיעים ב-113 שאלות התרגול, וליד כל אחד בכמה שאלות הוא מופיע.</p><span class="go">למושגים החשובים ←</span></a>
+  <a class="card c4" href="topics.html"><div class="ico">🎯</div><h4>תרגול לפי נושאים</h4><p>בוחרים נושא, כמו לולאת for או try / except, ומתרגלים רק את שאלות המבחן שבהן הוא מופיע. מושגי החובה מסומנים.</p><span class="go">לבחור נושא ←</span></a>
+<a class="card c1" href="important.html"><div class="ico">⭐</div><h4>מושגים חשובים</h4><p>83 המושגים שמופיעים ב-113 שאלות התרגול, וליד כל אחד בכמה שאלות הוא מופיע.</p><span class="go">למושגים החשובים ←</span></a>
   <a class="card c2" href="concepts.html"><div class="ico">🧠</div><h4>משחק המושגים</h4><p>מופיע מושג, ובוחרים מה הוא אומר מתוך 4 אפשרויות. 20 מושגים בסבב, לפי שבועות.</p><span class="go">לשחק ←</span></a>
   <a class="card c3" href="glossary.html"><div class="ico">📘</div><h4>דף המושגים</h4><p>כל 151 המושגים מהקורס, לפי שבועות, בהסבר פשוט ועם דוגמת קוד.</p><span class="go">לדף המושגים ←</span></a>
  </div>

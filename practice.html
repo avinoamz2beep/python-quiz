@@ -120,7 +120,7 @@ body[data-v=home] main{padding-top:0}
   <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 4c-12 0-11 5-11 5v6h11v2H15S6 16 6 30s8 13 8 13h5v-7s0-8 8-8h12s7 0 7-7V9s1-5-15-5z" fill="#4b8bbe"/><circle cx="25" cy="10" r="2.5" fill="#fff"/><path d="M33 60c12 0 11-5 11-5v-6H33v-2h16s9 1 9-13-8-13-8-13h-5v7s0 8-8 8H25s-7 0-7 7v12s-1 5 15 5z" fill="#ffd43b"/><circle cx="39" cy="54" r="2.5" fill="#fff"/></svg>
   <div><h1>תרגול שאלות אמיתי מהמבחן <span class="main-badge">⭐ העיקר</span></h1><p class="sub">113 שאלות מהשבועות 1–10, הסבר לכל תשובה ושאלת תרגול תאומה לכל שאלה</p></div>
  </div>
- <div class="row"><a class="gl-btn" href="index.html">🏠 דף הבית</a> <a class="gl-btn" href="important.html">⭐ מושגים חשובים</a> <a class="gl-btn" href="concepts.html">🧠 משחק המושגים</a> <a class="gl-btn" href="glossary.html">📘 דף מושגים</a><span class="pill">נענו <b id="hAns">0</b>/113</span><span class="pill">נכון <b id="hOk">0</b></span></div>
+ <div class="row"><a class="gl-btn" href="index.html">🏠 דף הבית</a> <a class="gl-btn" href="important.html">⭐ מושגים חשובים</a><a class="gl-btn" href="topics.html">🎯 תרגול לפי נושאים</a> <a class="gl-btn" href="concepts.html">🧠 משחק המושגים</a> <a class="gl-btn" href="glossary.html">📘 דף מושגים</a><span class="pill">נענו <b id="hAns">0</b>/113</span><span class="pill">נכון <b id="hOk">0</b></span></div>
 </div></header>
 <main><div class="wrap">
 
@@ -973,8 +973,8 @@ $('wl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sta
 $('home1').onclick=home;$('home2').onclick=home;
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='ללחוץ שוב לאישור האיפוס';setTimeout(()=>{armed=false;$('reset').textContent='איפוס התקדמות'},4000);return}armed=false;$('reset').textContent='איפוס התקדמות';S={ans:{},ids:[],i:0,picked:null,tpicked:null,stage:'main',score:0,streak:0,res:{},tres:{}};save();$('resetMsg').textContent='ההתקדמות אופסה.';home()};
 let FOCUS=null;
-function showFocus(){const f=$('focus');if(FOCUS){f.hidden=false;f.innerHTML=`<span>🎯 תרגול על מושג חובה: <bdi><b>${FOCUS.h}</b></bdi> <code>${FOCUS.en.replace(/</g,'&lt;')}</code> <bdi>· ${S.ids.length} שאלות</bdi></span><a href="important.html">← חזרה למושגים החשובים</a>`}else f.hidden=true;FOCUS=null}
-function startConcept(en){const gi=G.findIndex(g=>g.en===en);if(gi<0)return false;const ids=Q.filter(q=>(M[q.n]||[]).includes(gi)).map(q=>q.n);if(!ids.length)return false;FOCUS=G[gi];start(ids);return true}
+function showFocus(){const f=$('focus');if(FOCUS){f.hidden=false;f.innerHTML=`<span>🎯 תרגול לפי נושא: <bdi><b>${FOCUS.h}</b></bdi> <code>${FOCUS.en.replace(/</g,'&lt;')}</code> <bdi>· ${S.ids.length} שאלות</bdi></span><a href="topics.html">← לכל הנושאים</a>`}else f.hidden=true;FOCUS=null}
+function startConcept(en){const gs=G.map((g,i)=>g.en===en?i:-1).filter(i=>i>=0);if(!gs.length)return false;const gi=gs[0];const ids=Q.filter(q=>(M[q.n]||[]).some(k=>gs.includes(k))).map(q=>q.n);if(!ids.length)return false;FOCUS=G[gi];start(ids);return true}
 function boot(d){try{const s=d&&d.ans?d:JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)S=Object.assign(S,s);S.tres=S.tres||{};S.stage=S.stage||'main';if(S.tpicked===undefined)S.tpicked=null}catch(e){}
 home();const c=new URLSearchParams(location.search).get('c');if(c){header();startConcept(c);history.replaceState(null,'',location.pathname)}}
 window.claude?.hot?.snapshot?.(()=>S);
