@@ -106,7 +106,7 @@ function opts(q){
 function start(pool){G={deck:shuf(pool).slice(0,20),i:0,score:0,streak:0,best:0,miss:[],pool};ask()}
 function ask(){
  const q=G.deck[G.i],o=opts(q);G.o=o;G.done=false;
- app.innerHTML=`<div class="panel"><div class="bar"><span>${G.i+1} / ${G.deck.length}</span><span>${esc(W[q.wi].t.split(' · ')[0])}</span><span>✓ ${G.score} · 🔥 ${G.streak}</span></div>
+ app.innerHTML=`<div class="panel"><div class="bar"><span>${G.i+1} / ${G.deck.length}</span></div>
  <div class="prog"><i style="width:${G.i/G.deck.length*100}%"></i></div>
  <p class="ask">מה המושג הזה?</p><h2 class="term">${esc(q.h)}</h2><div class="en">${esc(q.en)}</div>
  <div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}"><b>${'אבגד'[k]}</b><span>${esc(GD[x.en]||x.d)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
