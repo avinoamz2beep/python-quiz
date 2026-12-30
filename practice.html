@@ -109,6 +109,7 @@ body[data-v=home] main{padding-top:0}
 @media(min-width:820px){.pick .levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:819px){.pick .levels{grid-template-columns:repeat(2,minmax(0,1fr))}.pick .lv{min-height:130px;padding:14px}.pick .lv strong{font-size:20px}}
 @media(max-width:600px){header .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}header .row>*{flex:none}.row .gl-btn{padding:6px 12px;min-height:40px;font-size:14px}header .sub{display:none}}
+.focus{background:light-dark(#fdecec,#3a1d1f);border:2px solid #d1242f;border-radius:14px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.focus b{font-size:18px}.focus code{direction:ltr;unicode-bidi:isolate}.focus a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -139,6 +140,7 @@ body[data-v=home] main{padding-top:0}
 </section>
 
 <section id="play" class="view" hidden>
+<div class="focus" id="focus" hidden></div>
  <div class="hud">
   <button class="btn ghost" id="home1">לתפריט</button>
   <div class="prog"><i id="pg"></i></div>
@@ -941,7 +943,7 @@ const wrongIds=()=>Q.filter(q=>q.n in S.ans&&S.ans[q.n]!==q.a).map(q=>q.n);
 function show(v){document.body.dataset.v=v;for(const id of['home','play','end'])$(id).hidden=id!==v;window.scrollTo(0,0)}
 function header(){const k=Object.keys(S.ans);$('hAns').textContent=k.length;$('hOk').textContent=k.filter(n=>S.ans[n]===byN[n].a).length;$('wc').textContent=wrongIds().length;$('redo').disabled=!wrongIds().length}
 function home(){header();$('levels').innerHTML=LV.map(v=>{const qs=Q.filter(q=>!v.l||q.l===v.l);const ok=qs.filter(q=>S.ans[q.n]===q.a).length;return `<button class="lv lv${v.l}" data-l="${v.l}"><strong>${v.name} · ${qs.length}</strong><span>${v.d}</span><span>${ok} מתוך ${qs.length} נכונות</span><div class="bar"><i style="width:${Math.round(ok/qs.length*100)}%"></i></div></button>`}).join('');const rb=$('resume');rb.onclick=()=>{header();render();show('play')};if(S.ids&&S.ids.length&&S.i<S.ids.length){rb.hidden=false;rb.textContent=`▶ להמשיך מאיפה שעצרתי (שאלה ${S.i+1} מתוך ${S.ids.length})`}else rb.hidden=true;show('home')}
-function start(ids){if($('shuf').checked)ids=shuffle(ids.slice());S.ids=ids;S.i=0;S.picked=null;S.tpicked=null;S.stage='main';S.tres={};S.score=0;S.streak=0;S.res={};save();render();show('play')}
+function start(ids){if($('shuf').checked)ids=shuffle(ids.slice());S.ids=ids;S.i=0;S.picked=null;S.tpicked=null;S.stage='main';S.tres={};S.score=0;S.streak=0;S.res={};save();render();showFocus();show('play')}
 function qhtml(q,picked,twin){const done=picked!==null;let h='';
 if(q.c)h+=`<pre><code style="background:none;padding:0;font-size:inherit">${hl(q.c)}</code></pre>`;
 h+=`<div class="opts">`+q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c=' ok';else if(i===picked)c=' bad'}return `<button class="opt${c}" data-i="${i}" ${done?'disabled':''}><span class="lt">${LT[i]}</span><span class="tx">${esc(o)}</span></button>`}).join('')+`</div>`;
@@ -968,8 +970,11 @@ $('again').onclick=()=>start(S.lastWrong||[]);
 $('wl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start([+b.dataset.n])});
 $('home1').onclick=home;$('home2').onclick=home;
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='ללחוץ שוב לאישור האיפוס';setTimeout(()=>{armed=false;$('reset').textContent='איפוס התקדמות'},4000);return}armed=false;$('reset').textContent='איפוס התקדמות';S={ans:{},ids:[],i:0,picked:null,tpicked:null,stage:'main',score:0,streak:0,res:{},tres:{}};save();$('resetMsg').textContent='ההתקדמות אופסה.';home()};
+let FOCUS=null;
+function showFocus(){const f=$('focus');if(FOCUS){f.hidden=false;f.innerHTML=`<span>🎯 תרגול על מושג חובה: <bdi><b>${FOCUS.h}</b></bdi> <code>${FOCUS.en.replace(/</g,'&lt;')}</code> <bdi>· ${S.ids.length} שאלות</bdi></span><a href="important.html">← חזרה למושגים החשובים</a>`}else f.hidden=true;FOCUS=null}
+function startConcept(en){const gi=G.findIndex(g=>g.en===en);if(gi<0)return false;const ids=Q.filter(q=>(M[q.n]||[]).includes(gi)).map(q=>q.n);if(!ids.length)return false;FOCUS=G[gi];start(ids);return true}
 function boot(d){try{const s=d&&d.ans?d:JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)S=Object.assign(S,s);S.tres=S.tres||{};S.stage=S.stage||'main';if(S.tpicked===undefined)S.tpicked=null}catch(e){}
-home()}
+home();const c=new URLSearchParams(location.search).get('c');if(c){header();startConcept(c);history.replaceState(null,'',location.pathname)}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }

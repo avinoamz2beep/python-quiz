@@ -59,6 +59,7 @@ pre i{unicode-bidi:plaintext}
 .c.ismust{border:2px solid #d1242f}
 .c:target{outline:3px solid var(--yel);outline-offset:2px}
 @media(max-width:999px){.must details summary{cursor:pointer}}
+.prac{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:44px;border-radius:10px;background:#d1242f;color:#fff;text-decoration:none;font-weight:700;font-size:16px}.prac:hover{background:#b01d27}.prac:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ function slug(x){return x.replace(/[^A-Za-z0-9]+/g,'-')}
 {const all=[];const seen=new Set();S.forEach(s=>s.items.forEach(([h,en,d,l])=>{if(+l>=4&&!seen.has(en)){seen.add(en);all.push([h,en,+l])}}));all.sort((a,b)=>b[2]-a[2]);
 document.getElementById('must').innerHTML=`<h2>🔥 מושגי חובה</h2><p>${all.length} המושגים שמופיעים ב-4 שאלות ויותר, מהנפוץ ביותר. לחיצה מקפיצה להסבר.</p><ol>${all.map(([h,en,n],i)=>`<li><a href="#k-${slug(en)}"><span class="rk">${i+1}</span><span class="nm"><b>${h}</b><small>${esc(en)}</small></span><span class="q">${n} שאלות</span></a></li>`).join('')}</ol>`}
 document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
-document.getElementById('m').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="g">${s.items.map(([h,en,d,l,c])=>`<article class="c${+l>=4?" ismust":""}" id="k-${slug(en)}"><h3>${h}${+l>=4?`<span class="mtag">חובה</span>`:""}${l?`<span class="cnt">${l==="1"?"בשאלה אחת":"ב-"+l+" שאלות"}</span>`:""}<small>${esc(en)}</small></h3><p>${d}</p>${c?`<pre>${code(c)}</pre>`:''}</article>`).join('')}</div></section>`).join('')+`<div class="tip"><b>שלושה כללי זהב:</b> סופרים מ-0. ‏input תמיד מחזיר טקסט. ‏= שם ערך במשתנה, ‏== שואל אם שווה. ‏Colab שוכח הכול כשה-runtime נמחק.</div>`;
+document.getElementById('m').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="g">${s.items.map(([h,en,d,l,c])=>`<article class="c${+l>=4?" ismust":""}" id="k-${slug(en)}"><h3>${h}${+l>=4?`<span class="mtag">חובה</span>`:""}${l?`<span class="cnt">${l==="1"?"בשאלה אחת":"ב-"+l+" שאלות"}</span>`:""}<small>${esc(en)}</small></h3><p>${d}</p>${c?`<pre>${code(c)}</pre>`:''}${+l>=4?`<a class="prac" href="practice.html?c=${encodeURIComponent(en)}">✏️ תרגל את המושג · ${l} שאלות מהמבחן</a>`:''}</article>`).join('')}</div></section>`).join('')+`<div class="tip"><b>שלושה כללי זהב:</b> סופרים מ-0. ‏input תמיד מחזיר טקסט. ‏= שם ערך במשתנה, ‏== שואל אם שווה. ‏Colab שוכח הכול כשה-runtime נמחק.</div>`;
 }
 </script>
 </body>
