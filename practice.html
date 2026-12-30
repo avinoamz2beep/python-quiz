@@ -121,6 +121,16 @@ body[data-v=home] main{padding-top:0}
 .btn2{border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}.btn2:hover{border-color:#0b5cad}
 .flag{order:9;margin-inline-start:auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 14px/1.2 Rubik,sans-serif;min-height:34px;cursor:pointer}.flag.on{border-color:#d1242f;background:light-dark(#fdecec,#3a1d1f);color:light-dark(#b01d27,#ff9aa2)}
 .lvw{display:flex;flex-direction:column;gap:6px;min-width:0}.lvw .lv{flex:1}.dchk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding:6px 4px;min-height:40px;cursor:pointer}.dchk input{width:20px;height:20px;accent-color:#2ea043;flex:none}.lv.isdone{background:light-dark(#eefaf1,#13291b)}.dtag{display:inline-block;font:700 13px/1 Rubik,sans-serif;background:#2ea043;color:#fff;border-radius:6px;padding:4px 7px;vertical-align:middle}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.qnav{order:-1}.qnt{width:100%;min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:700 16px Rubik,sans-serif;cursor:pointer}
+.qnb{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}.qnav.open .qnb{display:block}
+.qnb h3{margin:0 0 8px;font-size:16px}
+.qn{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:50vh;overflow:auto;padding:2px}
+.qn button{position:relative;min-height:40px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;font:700 14px/1 Rubik,sans-serif;cursor:pointer;padding:0}
+.qn button:hover{border-color:#0b5cad}.qn button.ok{background:#2ea043;border-color:#2ea043;color:#fff}.qn button.bad{background:#d1242f;border-color:#d1242f;color:#fff}
+.qn button.cur{outline:3px solid var(--yel);outline-offset:1px}.qn button .f{position:absolute;top:-7px;left:-5px;font-size:12px}
+.qleg{margin:10px 0 0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.qleg .k{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--line)}.qleg .k.ok{background:#2ea043;border-color:#2ea043}.qleg .k.bad{background:#d1242f;border-color:#d1242f}.qleg .k.cur{outline:2px solid var(--yel)}
+@media(min-width:1100px){body[data-v=play] .wrap{max-width:1160px}.pgrid{grid-template-columns:minmax(0,1fr) 250px}.qnav{order:0;position:sticky;top:12px}.qnt{display:none}.qnb{display:block;margin-top:0}.qn{max-height:calc(100vh - 140px)}}
 </style>
 </head>
 <body>
@@ -158,7 +168,7 @@ body[data-v=home] main{padding-top:0}
   <span class="stat" id="pos"></span>
   <span class="stat">ניקוד <span id="sc">0</span> · רצף <span id="st">0</span></span>
  </div>
- <div class="qcard" id="card"></div>
+ <div class="pgrid"><div class="qcard" id="card"></div><aside class="qnav" aria-label="מעבר לשאלה"><button class="qnt" id="qnt" aria-expanded="false">🔢 קפיצה לשאלה</button><div class="qnb" id="qnb"><h3>קפיצה לשאלה</h3><div class="qn" id="qn"></div><p class="qleg"><span class="k ok"></span>נכון <span class="k bad"></span>טעות <span class="k cur"></span>עכשיו 🚩 לחזרה</p></div></aside></div>
 </section>
 
 <section id="end" class="view" hidden>
@@ -970,8 +980,10 @@ if(tw){h+=`<p class="note">אותו רעיון בדיוק, בשאלה חדשה. 
 if(S.tpicked!==null)h+=`<div class="next"><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
 else{h+=`<p class="qtext">${rich(q.q)}</p>`+cpanel(q.n)+qhtml(q,S.picked,false);
 if(S.picked!==null)h+=`<div class="next"><button class="btn2" id="tw">🔁 רוצה עוד שאלה דומה לתרגול?</button><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
-$('card').innerHTML=h;const tb=$('tw');if(tb)tb.onclick=goTwin;$('fl').onclick=()=>{S.flags=S.flags||{};const n=S.ids[S.i];if(S.flags[n])delete S.flags[n];else S.flags[n]=1;save();header();render()};const nx=$('nx');if(nx)nx.focus()}
+$('card').innerHTML=h;qnav();const tb=$('tw');if(tb)tb.onclick=goTwin;$('fl').onclick=()=>{S.flags=S.flags||{};const n=S.ids[S.i];if(S.flags[n])delete S.flags[n];else S.flags[n]=1;save();header();render()};const nx=$('nx');if(nx)nx.focus()}
 function goTwin(){S.stage='twin';S.tpicked=null;save();render();window.scrollTo(0,0)}
+function qnav(){const f=S.flags||{};$('qn').innerHTML=S.ids.map((n,i)=>{const r=S.res[n];const c=(r===true?' ok':r===false?' bad':'')+(i===S.i?' cur':'');return `<button class="${c.trim()}" data-j="${i}" title="שאלה ${n} בקובץ" aria-label="שאלה ${i+1} (מספר ${n} בקובץ)${r===true?', נכון':r===false?', טעות':''}"${i===S.i?' aria-current="true"':''}>${i+1}${f[n]?'<span class="f">🚩</span>':''}</button>`}).join('')}
+function jump(i){if(i<0||i>=S.ids.length)return;S.i=i;const n=S.ids[i];S.stage='main';S.tpicked=null;S.picked=(n in S.res&&n in S.ans)?S.ans[n]:null;save();render();window.scrollTo(0,0);if(innerWidth<1100)$('qnt').closest('.qnav').classList.remove('open'),$('qnt').setAttribute('aria-expanded','false')}
 function cur(){return S.stage==='twin'?S.tpicked:S.picked}
 function pick(i){const q=byN[S.ids[S.i]];if(S.stage==='twin'){if(S.tpicked!==null)return;S.tpicked=i;const r=i===P[q.n].a;S.tres[q.n]=r;if(r){S.score+=5;S.streak++}else S.streak=0}else{if(S.picked!==null)return;S.picked=i;const r=i===q.a;S.ans[q.n]=i;S.res[q.n]=r;if(r){S.score+=10+Math.min(S.streak,5)*2;S.streak++}else S.streak=0}save();header();render()}
 function next(){if(cur()===null)return;
@@ -982,6 +994,8 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)r
 $('card').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(+o.dataset.i);if(e.target.id==='nx')next();const cb=e.target.closest('#cb');if(cb){const open=cb.getAttribute('aria-expanded')!=='true';cb.setAttribute('aria-expanded',open);$('cp').hidden=!open}});
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='Enter'&&cur()!==null&&e.target.id!=='home1'){e.preventDefault();next()}const k='12345'.indexOf(e.key);const cq=S.stage==='twin'?P[S.ids[S.i]]:byN[S.ids[S.i]];if(k>=0&&cur()===null&&k<cq.o.length)pick(k)});
 $('redo').onclick=()=>start(wrongIds());
+$('qn').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b)jump(+b.dataset.j)});
+$('qnt').onclick=()=>{const a=$('qnt').closest('.qnav');const o=a.classList.toggle('open');$('qnt').setAttribute('aria-expanded',o)};
 $('flagged').onclick=()=>start(flagIds());
 $('again').onclick=()=>start(S.lastWrong||[]);
 $('wl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start([+b.dataset.n])});
