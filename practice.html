@@ -112,6 +112,7 @@ body[data-v=home] main{padding-top:0}
 .focus{background:light-dark(#fdecec,#3a1d1f);border:2px solid #d1242f;border-radius:14px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.focus b{font-size:18px}.focus code{direction:ltr;unicode-bidi:isolate}.focus a{color:inherit;font-weight:700}
 .btn2{border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}.btn2:hover{border-color:#0b5cad}
 .flag{order:9;margin-inline-start:auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 14px/1.2 Rubik,sans-serif;min-height:34px;cursor:pointer}.flag.on{border-color:#d1242f;background:light-dark(#fdecec,#3a1d1f);color:light-dark(#b01d27,#ff9aa2)}
+.lvw{display:flex;flex-direction:column;gap:6px;min-width:0}.lvw .lv{flex:1}.dchk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding:6px 4px;min-height:40px;cursor:pointer}.dchk input{width:20px;height:20px;accent-color:#2ea043;flex:none}.lv.isdone{background:light-dark(#eefaf1,#13291b)}.dtag{display:inline-block;font:700 13px/1 Rubik,sans-serif;background:#2ea043;color:#fff;border-radius:6px;padding:4px 7px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -119,7 +120,7 @@ body[data-v=home] main{padding-top:0}
 <header><div class="wrap top">
  <div class="logo">
   <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 4c-12 0-11 5-11 5v6h11v2H15S6 16 6 30s8 13 8 13h5v-7s0-8 8-8h12s7 0 7-7V9s1-5-15-5z" fill="#4b8bbe"/><circle cx="25" cy="10" r="2.5" fill="#fff"/><path d="M33 60c12 0 11-5 11-5v-6H33v-2h16s9 1 9-13-8-13-8-13h-5v7s0 8-8 8H25s-7 0-7 7v12s-1 5 15 5z" fill="#ffd43b"/><circle cx="39" cy="54" r="2.5" fill="#fff"/></svg>
-  <div><h1>תרגול שאלות אמיתי מהמבחן <span class="main-badge">⭐ העיקר</span></h1><p class="sub">113 שאלות מהשבועות 1–10, הסבר לכל תשובה ושאלת תרגול תאומה לכל שאלה</p></div>
+  <div><h1>תרגול שאלות אמיתי מהמבחן <span class="main-badge">⭐ העיקר</span></h1><p class="sub">113 שאלות מהשבועות 1–10, עם הסבר לכל תשובה ושאלת תרגול דומה לבחירה</p></div>
  </div>
  <div class="row"><a class="gl-btn" href="index.html">🏠 דף הבית</a> <a class="gl-btn" href="important.html">⭐ מושגים חשובים</a><a class="gl-btn" href="topics.html">🎯 תרגול לפי נושאים</a> <a class="gl-btn" href="concepts.html">🧠 משחק המושגים</a> <a class="gl-btn" href="glossary.html">📘 דף מושגים</a><span class="pill">נענו <b id="hAns">0</b>/113</span><span class="pill">נכון <b id="hOk">0</b></span></div>
 </div></header>
@@ -127,7 +128,7 @@ body[data-v=home] main{padding-top:0}
 
 <section id="home" class="view"> <div class="pick">
  <h2>בחרו רמה כדי להתחיל</h2>
- <p class="note">בוחרים תשובה, רואים מיד אם צדקתם וקוראים הסבר, ואז פותרים שאלה תאומה על אותו רעיון. ההתקדמות נשמרת.</p>
+ <p class="note">בוחרים תשובה, רואים מיד אם צדקתם וקוראים הסבר, ואם רוצים, פותרים עוד שאלה דומה על אותו רעיון. ההתקדמות נשמרת.</p>
  <div class="levels" id="levels"></div>
  <div style="text-align:center;margin:-4px 0 16px"><button class="btn" id="resume" hidden></button></div>
  <div class="row">
@@ -945,7 +946,9 @@ const wrongIds=()=>Q.filter(q=>q.n in S.ans&&S.ans[q.n]!==q.a).map(q=>q.n);
 function show(v){document.body.dataset.v=v;for(const id of['home','play','end'])$(id).hidden=id!==v;window.scrollTo(0,0)}
 function header(){const k=Object.keys(S.ans);$('hAns').textContent=k.length;$('hOk').textContent=k.filter(n=>S.ans[n]===byN[n].a).length;$('wc').textContent=wrongIds().length;$('redo').disabled=!wrongIds().length;$('fc').textContent=flagIds().length;$('flagged').disabled=!flagIds().length}
 const flagIds=()=>Q.filter(q=>(S.flags||{})[q.n]).map(q=>q.n);
-function home(){header();$('levels').innerHTML=LV.map(v=>{const qs=Q.filter(q=>!v.l||q.l===v.l);const ok=qs.filter(q=>S.ans[q.n]===q.a).length;return `<button class="lv lv${v.l}" data-l="${v.l}"><strong>${v.name} · ${qs.length}</strong><span>${v.d}</span><span>${ok} מתוך ${qs.length} נכונות</span><div class="bar"><i style="width:${Math.round(ok/qs.length*100)}%"></i></div></button>`}).join('');const rb=$('resume');rb.onclick=()=>{header();render();show('play')};if(S.ids&&S.ids.length&&S.i<S.ids.length){rb.hidden=false;rb.textContent=`▶ להמשיך מאיפה שעצרתי (שאלה ${S.i+1} מתוך ${S.ids.length})`}else rb.hidden=true;show('home')}
+const isDone=l=>{const d=S.done||{};return l?!!d[l]:!!(d[1]&&d[2]&&d[3])};
+function setDone(l,v){S.done=S.done||{};for(const k of(l?[l]:[1,2,3])){if(v)S.done[k]=1;else delete S.done[k]}save();home()}
+function home(){header();$('levels').innerHTML=LV.map(v=>{const qs=Q.filter(q=>!v.l||q.l===v.l);const ok=qs.filter(q=>S.ans[q.n]===q.a).length;const dn=isDone(v.l);return `<div class="lvw"><button class="lv lv${v.l}${dn?' isdone':''}" data-l="${v.l}"><strong>${v.name} · ${qs.length}${dn?' <span class="dtag">✅ עשיתי</span>':''}</strong><span>${v.d}</span><span>${ok} מתוך ${qs.length} נכונות</span><div class="bar"><i style="width:${Math.round(ok/qs.length*100)}%"></i></div></button><label class="dchk"><input type="checkbox" data-d="${v.l}" ${dn?'checked':''}> ${v.l?'עשיתי את כל השאלות ברמה':'עשיתי את כל 113 השאלות'}</label></div>`}).join('');const rb=$('resume');rb.onclick=()=>{header();render();show('play')};if(S.ids&&S.ids.length&&S.i<S.ids.length){rb.hidden=false;rb.textContent=`▶ להמשיך מאיפה שעצרתי (שאלה ${S.i+1} מתוך ${S.ids.length})`}else rb.hidden=true;show('home')}
 function start(ids){if($('shuf').checked)ids=shuffle(ids.slice());S.ids=ids;S.i=0;S.picked=null;S.tpicked=null;S.stage='main';S.tres={};S.score=0;S.streak=0;S.res={};save();render();showFocus();show('play')}
 function qhtml(q,picked,twin){const done=picked!==null;let h='';
 if(q.c)h+=`<pre><code style="background:none;padding:0;font-size:inherit">${hl(q.c)}</code></pre>`;
@@ -966,6 +969,7 @@ function pick(i){const q=byN[S.ids[S.i]];if(S.stage==='twin'){if(S.tpicked!==nul
 function next(){if(cur()===null)return;
 if(S.i+1<S.ids.length){S.i++;S.picked=null;S.tpicked=null;S.stage='main';save();render();window.scrollTo(0,0)}else end()}
 function end(){const ids=S.ids;const ok=ids.filter(n=>S.res[n]).length;const tok=ids.filter(n=>(S.tres||{})[n]).length;$('pct').textContent=Math.round(ok/ids.length*100)+'%';$('endTxt').textContent=`שאלות: ${ok} מתוך ${ids.length} נכונות. ${Object.keys(S.tres||{}).length?`שאלות תרגול: ${tok} מתוך ${Object.keys(S.tres).length}. `:''} ניקוד: ${S.score}.`;const w=ids.filter(n=>!S.res[n]||!(S.tres||{})[n]);$('wh').hidden=!w.length;$('again').hidden=!w.length;$('wl').innerHTML=w.map(n=>`<button data-n="${n}">שאלה ${n} · ${esc(byN[n].t)}: ${rich(byN[n].q)}</button>`).join('');S.lastWrong=w;S.ids=[];save();header();show('end')}
+$('levels').addEventListener('change',e=>{const c=e.target.closest('input[data-d]');if(c)setDone(+c.dataset.d,c.checked)});
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;const l=+b.dataset.l;start(Q.filter(q=>!l||q.l===l).map(q=>q.n))});
 $('card').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(+o.dataset.i);if(e.target.id==='nx')next();const cb=e.target.closest('#cb');if(cb){const open=cb.getAttribute('aria-expanded')!=='true';cb.setAttribute('aria-expanded',open);$('cp').hidden=!open}});
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='Enter'&&cur()!==null&&e.target.id!=='home1'){e.preventDefault();next()}const k='12345'.indexOf(e.key);const cq=S.stage==='twin'?P[S.ids[S.i]]:byN[S.ids[S.i]];if(k>=0&&cur()===null&&k<cq.o.length)pick(k)});
