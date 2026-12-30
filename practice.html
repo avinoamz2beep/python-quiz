@@ -110,6 +110,7 @@ body[data-v=home] main{padding-top:0}
 @media(max-width:819px){.pick .levels{grid-template-columns:repeat(2,minmax(0,1fr))}.pick .lv{min-height:130px;padding:14px}.pick .lv strong{font-size:20px}}
 @media(max-width:600px){header .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}header .row>*{flex:none}.row .gl-btn{padding:6px 12px;min-height:40px;font-size:14px}header .sub{display:none}}
 .focus{background:light-dark(#fdecec,#3a1d1f);border:2px solid #d1242f;border-radius:14px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.focus b{font-size:18px}.focus code{direction:ltr;unicode-bidi:isolate}.focus a{color:inherit;font-weight:700}
+.btn2{border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}.btn2:hover{border-color:#0b5cad}
 </style>
 </head>
 <body>
@@ -955,13 +956,14 @@ let h=`<div class="meta"><span class="chip l${q.l}">${lvName}</span><span class=
 if(tw){h+=`<p class="note">אותו רעיון בדיוק, בשאלה חדשה. בואו נוודא שזה נקלט.</p><p class="qtext">${rich(t.q)}</p>`+cpanel(q.n)+qhtml(t,S.tpicked,true);
 if(S.tpicked!==null)h+=`<div class="next"><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
 else{h+=`<p class="qtext">${rich(q.q)}</p>`+cpanel(q.n)+qhtml(q,S.picked,false);
-if(S.picked!==null)h+=`<div class="next"><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">לשאלת התרגול</button></div>`}
-$('card').innerHTML=h;const nx=$('nx');if(nx)nx.focus()}
+if(S.picked!==null)h+=`<div class="next"><button class="btn2" id="tw">🔁 רוצה עוד שאלה דומה לתרגול?</button><span class="note">מקש Enter ממשיך</span><button class="btn" id="nx">${S.i+1<n?'לשאלה הבאה':'לסיכום'}</button></div>`}
+$('card').innerHTML=h;const tb=$('tw');if(tb)tb.onclick=goTwin;const nx=$('nx');if(nx)nx.focus()}
+function goTwin(){S.stage='twin';S.tpicked=null;save();render();window.scrollTo(0,0)}
 function cur(){return S.stage==='twin'?S.tpicked:S.picked}
 function pick(i){const q=byN[S.ids[S.i]];if(S.stage==='twin'){if(S.tpicked!==null)return;S.tpicked=i;const r=i===P[q.n].a;S.tres[q.n]=r;if(r){S.score+=5;S.streak++}else S.streak=0}else{if(S.picked!==null)return;S.picked=i;const r=i===q.a;S.ans[q.n]=i;S.res[q.n]=r;if(r){S.score+=10+Math.min(S.streak,5)*2;S.streak++}else S.streak=0}save();header();render()}
-function next(){if(cur()===null)return;if(S.stage!=='twin'){S.stage='twin';S.tpicked=null;save();render();window.scrollTo(0,0);return}
+function next(){if(cur()===null)return;
 if(S.i+1<S.ids.length){S.i++;S.picked=null;S.tpicked=null;S.stage='main';save();render();window.scrollTo(0,0)}else end()}
-function end(){const ids=S.ids;const ok=ids.filter(n=>S.res[n]).length;const tok=ids.filter(n=>(S.tres||{})[n]).length;$('pct').textContent=Math.round(ok/ids.length*100)+'%';$('endTxt').textContent=`שאלות: ${ok} מתוך ${ids.length} נכונות. שאלות תרגול: ${tok} מתוך ${ids.length}. ניקוד: ${S.score}.`;const w=ids.filter(n=>!S.res[n]||!(S.tres||{})[n]);$('wh').hidden=!w.length;$('again').hidden=!w.length;$('wl').innerHTML=w.map(n=>`<button data-n="${n}">שאלה ${n} · ${esc(byN[n].t)}: ${rich(byN[n].q)}</button>`).join('');S.lastWrong=w;S.ids=[];save();header();show('end')}
+function end(){const ids=S.ids;const ok=ids.filter(n=>S.res[n]).length;const tok=ids.filter(n=>(S.tres||{})[n]).length;$('pct').textContent=Math.round(ok/ids.length*100)+'%';$('endTxt').textContent=`שאלות: ${ok} מתוך ${ids.length} נכונות. ${Object.keys(S.tres||{}).length?`שאלות תרגול: ${tok} מתוך ${Object.keys(S.tres).length}. `:''} ניקוד: ${S.score}.`;const w=ids.filter(n=>!S.res[n]||!(S.tres||{})[n]);$('wh').hidden=!w.length;$('again').hidden=!w.length;$('wl').innerHTML=w.map(n=>`<button data-n="${n}">שאלה ${n} · ${esc(byN[n].t)}: ${rich(byN[n].q)}</button>`).join('');S.lastWrong=w;S.ids=[];save();header();show('end')}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;const l=+b.dataset.l;start(Q.filter(q=>!l||q.l===l).map(q=>q.n))});
 $('card').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(+o.dataset.i);if(e.target.id==='nx')next();const cb=e.target.closest('#cb');if(cb){const open=cb.getAttribute('aria-expanded')!=='true';cb.setAttribute('aria-expanded',open);$('cp').hidden=!open}});
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='Enter'&&cur()!==null&&e.target.id!=='home1'){e.preventDefault();next()}const k='12345'.indexOf(e.key);const cq=S.stage==='twin'?P[S.ids[S.i]]:byN[S.ids[S.i]];if(k>=0&&cur()===null&&k<cq.o.length)pick(k)});
