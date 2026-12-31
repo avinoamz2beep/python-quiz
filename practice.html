@@ -598,19 +598,16 @@ print(len(x))`,o:[`3`,`6`,`2`,`TypeError`],a:1,e:`"ab" * 3 חוזר על הטק�
 print(int(price))`,o:[`TypeError`,`ValueError`,`זה מדפיס 12`,`NameError`],a:1,e:`int מקבל טקסט (סוג תקין), אבל לא יודע לקרוא טקסט עם נקודה עשרונית. ערך לא תקין, אז ValueError. ‏«int(float(price))» היה נותן 12.`},
 10:{q:`איזו בעיה try / except כן יתפוס?`,c:``,o:[`סוגריים שלא נסגרו`,`int("abc") בתוך ה-try`,`שכחתם : אחרי try`,`הזחה (רווחים) שבורה`],a:1,e:`int("abc") הוא ValueError שקורה בזמן ריצה, ואותו try יכול לתפוס. שלושת האחרים הם שגיאות דקדוק (SyntaxError / IndentationError), שנמצאות עוד לפני שהקוד רץ.`},
 11:{q:`מה זה «int(9.99)»?`,c:``,o:[`10`,`9`,`9.9`,`error`],a:1,e:`int חותך את מה שאחרי הנקודה ולא מעגל. מ-9.99 נשאר 9.`},
-12:{q:`מה זה «round(4.5)»?`,c:``,o:[`5`,`4`,`4.5`,`error`],a:1,e:`4.5 בדיוק באמצע בין 4 ל-5. פייתון מעגל למספר הזוגי, שהוא 4. (round(5.5) היה נותן 6.)`},
-13:{q:`יש לכם «"  HELLO  "» ואתם צריכים «"hello"». מה תכתבו?`,c:``,o:[`.lower()`,`.strip()`,`.strip().lower()`,`.upper()`],a:2,e:`שתי בעיות: רווחים ואותיות גדולות. strip מוריד רווחים מהקצוות, lower מקטין אותיות. צריך את שניהם.`},
+12:{q:`מה זה «round(5.5)»?`,c:``,o:[`6`,`5`,`5.5`,`error`],a:0,e:`round מעגל למספר השלם הקרוב. 5.5 נמצא בדיוק באמצע, ופייתון מעגל אותו ל-6.`},
+13:{q:`יש לכם «"  HELLO World  "» ואתם צריכים «"hello world"». באיזו פקודה תשתמשו?`,c:``,o:[`.lower()`,`.strip()`,`.upper()`,`גם א וגם ב`,`.split()`],a:3,e:`צריך שני דברים: strip כדי להוריד את הרווחים מההתחלה ומהסוף, ו-lower כדי להפוך את כל האותיות לקטנות. כל אחת לבד לא מספיקה.`},
 14:{q:`יש לכם «"red;green;blue"» ואתם צריכים רשימה של שלושת הצבעים. מה תכתבו?`,c:``,o:[`.split(";")`,`.split()`,`list()`,`.replace(";", " ")`],a:0,e:`split(";") חותך בכל ";" ומחזיר ['red', 'green', 'blue']. ‏split() בלי כלום חותך לפי רווחים, ואין פה רווחים, אז הייתה יוצאת רשימה עם פריט אחד.`},
 15:{q:`מה זה «"banana".replace("a", "o")»?`,c:``,o:[`"bonana"`,`"bonono"`,`"banana"`,`"bananao"`],a:1,e:`replace מחליף כל הופעה. יש שלוש a, וכולן הופכות ל-o.`},
 16:{q:`מה יודפס?`,c:`print("x--y".split("-"))`,o:[`['x', 'y']`,`['x', '', 'y']`,`['x--y']`,`['x', '-', 'y']`],a:1,e:`שני מפרידים צמודים, ובין שניהם אין כלום, אז מקבלים חלק ריק ''. שני מפרידים = שלושה חלקים.`},
-17:{q:`איזה מאלה הוא method?`,c:`len(word)
-word.upper()
-print(word)
-int(word)`,o:[`len`,`upper`,`print`,`int`],a:1,e:`upper נכתב עם נקודה אחרי הערך: word.upper(). זה method. שלושת האחרים הם functions שהערך נכנס אליהן בסוגריים.`},
+17:{q:`איזה מאלה הוא method, ולא function?`,c:``,o:[`split()`,`len()`,`sum()`,`min()`],a:0,e:`split כותבים אחרי נקודה, על טקסט מסוים: "a b".split(). ‏len, sum ו-min הן פונקציות: הערך נכנס בתוך הסוגריים.`},
 18:{q:`«x = input("Price: ")» והמשתמש מקליד 9.90. מה הסוג של x?`,c:``,o:[`float`,`int`,`str`,`bool`],a:2,e:`input תמיד מחזיר str, לא משנה מה הוקלד. x הוא "9.90".`},
 19:{q:`המשתמש מקליד 3. מה יודפס?`,c:`n = input("Number: ")
 print(n + n)`,o:[`6`,`33`,`9`,`error`],a:1,e:`n הוא הטקסט "3". ‏+ בין שני טקסטים מדביק: "3" + "3" = "33".`},
-20:{q:`המשתמש מקליד 4.2 ואתם צריכים מספר עשרוני כדי לחשב. איזו שורה נכונה? (x = input())`,c:``,o:[`int(x)`,`float(x)`,`round(x)`,`str(x)`],a:1,e:`float("4.2") נותן 4.2, מספר עשרוני. int("4.2") נכשל בגלל הנקודה, round על טקסט נכשל, ו-str משאיר טקסט.`},
+20:{q:`המשתמש מקליד 3.9 ואתם צריכים מספר שלם. איזו שורה עובדת? (x = input("Num: "))`,c:``,o:[`int(x)`,`float(int(x))`,`int(float(x))`,`round(x)`],a:2,e:`input מחזיר טקסט "3.9". ‏int ישר על טקסט עם נקודה נותן ValueError, ו-round לא עובד על טקסט. קודם float הופך אותו ל-3.9, ואז int חותך ל-3.`},
 21:{q:`בשורה «print("a", "b", sep="-")», איזה חלק הוא הוראה ל-print ולא חלק מהטקסט?`,c:``,o:[`"a"`,`"b"`,`sep="-"`,`אף אחד`],a:2,e:`sep= נכתב מחוץ למרכאות כפרמטר של print, ואומר מה לשים בין הערכים. התוצאה: a-b.`},
 22:{q:`מה מופיע?`,c:`print("Hi", end="!")
 print("Bye")`,o:[`Hi! ואז Bye בשורה הבאה`,`Hi!Bye`,`Hi Bye`,`HiBye!`],a:1,e:`end="!" מחליף את ירידת השורה ב-"!". אין ירידת שורה, אז Bye נדבק מיד: Hi!Bye.`},
@@ -620,25 +617,24 @@ print("Bye")`,o:[`Hi! ואז Bye בשורה הבאה`,`Hi!Bye`,`Hi Bye`,`HiBye!`
 26:{q:`מה יודפס?`,c:`word = "SCHOOL"
 print(word[-3])`,o:[`H`,`O`,`C`,`L`],a:1,e:`סופרים מהסוף: 1- הוא L, ‏2- הוא O, ‏3- הוא O (השנייה מהסוף). S C H O O L.`},
 27:{q:`מה קורה?`,c:`s = "dog"
-s = "f" + s[1:]
-print(s)`,o:[`TypeError`,`fog`,`dog`,`fdog`],a:1,e:`כאן לא משנים תו בתוך הטקסט, אלא בונים טקסט חדש: "f" ועוד s[1:] שהוא "og". זה מותר: "fog".`},
+s[-1] = "t"`,o:[`s הופך ל-"dot"`,`TypeError`,`IndexError`,`כלום לא קורה`],a:1,e:`טקסט הוא immutable: אי אפשר לשנות בו תו במקום. ניסיון לשים ערך ב-s[-1] נותן TypeError.`},
 28:{q:`מה יודפס?`,c:`print("aaaaaa".count("aa"))`,o:[`5`,`3`,`6`,`2`],a:1,e:`count סופר בלי חפיפה: aa aa aa, בדיוק 3 זוגות ב-6 אותיות.`},
 29:{q:`מה עושה «import numpy as np»?`,c:``,o:[`מתקין את numpy`,`טוען את numpy וקורא לה np לקיצור`,`יוצר קובץ בשם np`,`טוען רק חלק מ-numpy`],a:1,e:`import טוען את הספרייה, ו-as נותן לה כינוי. מעכשיו כותבים np.something במקום numpy.something.`},
 30:{q:`מה יודפס?`,c:`s = "hello world"
-print(s.find("world"))`,o:[`6`,`5`,`-1`,`True`],a:0,e:`find מחזיר את המקום שבו המילה מתחילה. h=0 ... o=4, רווח=5, w=6.`},
+print(s.find("World"))`,o:[`6`,`-1`,`ValueError`,`None`],a:1,e:`find רגיש לאותיות גדולות וקטנות. "World" עם W גדולה לא מופיע, אז find מחזיר ‎-1 ולא קורס.`},
 31:{q:`מה יודפס?`,c:`s = "hello world"
-print(s.index("o"))`,o:[`4`,`7`,`-1`,`ValueError`],a:0,e:`index מוצא את ההופעה הראשונה בלבד. ה-o הראשונה במקום 4 (h,e,l,l,o). כשמשהו כן נמצא, find ו-index מחזירים אותו דבר.`},
-32:{q:`מה יודפס?`,c:`nums = [10, 20, 30]
-print(nums.index(30))`,o:[`2`,`3`,`-1`,`error`],a:0,e:`לרשימה יש index (אין לה find). 30 נמצא במקום 2 (סופרים מ-0).`},
+print(s.index("x"))`,o:[`-1`,`ValueError`,`IndexError`,`None`],a:1,e:`index עושה כמו find, אבל כשהטקסט לא נמצא הוא קורס עם ValueError במקום להחזיר ‎-1.`},
+32:{q:`מה קורה?`,c:`nums = [10, 20, 30]
+print(nums.find(20))`,o:[`1`,`-1`,`error, כי .find() עובד רק על strings`,`ValueError`],a:2,e:`find קיים רק בטקסט. לרשימה אין find, אז זו שגיאה. ברשימה משתמשים ב-index.`},
 33:{q:`רוצים לדעת אם "kiwi" נמצא ברשימה fruits. מה הכי פשוט?`,c:``,o:[`fruits.find("kiwi")`,`"kiwi" in fruits`,`fruits.count()`,`fruits["kiwi"]`],a:1,e:`in עונה ישר True או False. לרשימה אין find, ו-fruits["kiwi"] נכשל כי ברשימה ניגשים לפי מספר מקום.`},
 34:{q:`מה קורה?`,c:`days = ("Sun", "Mon")
-print(days[1])`,o:[`Sun`,`Mon`,`TypeError`,`IndexError`],a:1,e:`מ-tuple מותר לקרוא, רק לא לשנות. days[1] הוא הפריט השני, Mon.`},
+days[1] = "Tue"`,o:[`days הופך ל-("Sun", "Tue")`,`TypeError`,`IndexError`,`כלום לא קורה`],a:1,e:`tuple אי אפשר לשנות אחרי שנוצר. ניסיון לשים ערך במקום 1 נותן TypeError.`},
 35:{q:`על איזה מאלה מותר לעשות «.append()»?`,c:``,o:[`(1, 2)`,`[1, 2]`,`"12"`,`אף אחד`],a:1,e:`רק list היא mutable ויש לה append. ל-tuple ול-string אין, כי אי אפשר לשנות אותם.`},
 36:{q:`מה יודפס?`,c:`nums = [1, 2]
-nums.extend([3, 4])
-print(len(nums))`,o:[`3`,`4`,`2`,`error`],a:1,e:`extend מפרק את הרשימה ומוסיף כל פריט בנפרד: [1, 2, 3, 4]. ארבעה פריטים.`},
+nums.append([3, 4, 5])
+print(len(nums))`,o:[`5`,`3`,`2`,`error`],a:1,e:`append מוסיף פריט אחד בלבד. הרשימה [3, 4, 5] נכנסת כפריט אחד, אז יש 3 פריטים: 1, 2 והרשימה.`},
 37:{q:`מה יודפס?`,c:`print("3.5".isdigit())`,o:[`True`,`False`,`3.5`,`error`],a:1,e:`הנקודה היא לא ספרה, אז isdigit מחזיר False.`},
-38:{q:`מה יודפס?`,c:`print("42".isdigit())`,o:[`True`,`False`,`42`,`error`],a:0,e:`כל התווים ספרות, בלי רווחים או סימנים, אז True.`},
+38:{q:`מה יודפס?`,c:`print("12 ".isdigit())`,o:[`False`,`True`,`12`,`error`],a:0,e:`יש רווח בסוף הטקסט, ורווח הוא לא ספרה. isdigit מחזיר True רק אם כל התווים ספרות, אז False.`},
 39:{q:`מה יודפס?`,c:`email = "dana@gmail.com"
 print(email[email.find("@") + 1:])`,o:[`dana`,`gmail.com`,`@gmail.com`,`5`],a:1,e:`find("@") מחזיר 4, ועוד 1 זה 5. ‏email[5:] לוקח מהמקום שאחרי ה-@ ועד הסוף: gmail.com.`},
 40:{q:`מה יודפס?`,c:`colors = ["red", "blue"]
@@ -694,16 +690,18 @@ elif age > 18:
     print("adult")
 elif age > 65:
     print("senior")`,o:[`adult`,`child`,`child ו-adult`,`senior`],a:1,e:`השרשרת עוצרת בתנאי הראשון שמתקיים. 30 > 12 נכון, אז child, ושאר השרשרת לא נבדקת. הסדר כאן שגוי, אבל פייתון עושה מה שכתוב.`},
-49:{q:`מה יודפס?`,c:`city = "TEL AVIV"
+49:{q:`מה יודפס?`,c:`city = " TEL aviv "
 if city == "tel aviv":
-    print("same")
-elif city.lower() == "tel aviv":
-    print("lower")
+    print("exact")
+elif city.strip() == "tel aviv":
+    print("spaces")
+elif city.strip().lower() == "tel aviv":
+    print("spaces and capitals")
 else:
-    print("different")`,o:[`same`,`lower`,`different`,`error`],a:1,e:`ההשוואה הראשונה נכשלת בגלל האותיות הגדולות. אחרי lower הטקסט "tel aviv" זהה, אז מודפס lower.`},
-50:{q:`מה יודפס?`,c:`n = 7
-label = "even" if n % 2 == 0 else "odd"
-print(label)`,o:[`even`,`odd`,`True`,`1`],a:1,e:`7 % 2 הוא 1 (שארית). 1 == 0 לא נכון, אז נבחר הערך שאחרי else: odd.`},
+    print("no match")`,o:[`spaces`,`exact`,`no match`,`spaces and capitals`],a:3,e:`עם רווחים הוא לא שווה. אחרי strip עדיין יש TEL באותיות גדולות, אז גם זה לא שווה. רק אחרי strip וגם lower מתקבל "tel aviv".`},
+50:{q:`מה יודפס?`,c:`n = 10
+label = "big" if n < 10 else "small"
+print(label)`,o:[`True`,`big`,`error`,`small`],a:3,e:`התנאי n < 10 הוא False, כי 10 לא קטן מ-10. כשהתנאי לא נכון, לוקחים את הערך שאחרי else: "small".`},
 51:{q:`מה יודפס?`,c:`for n in [3, 6, 9, 12]:
     if n % 3 == 0:
         if n > 7:
@@ -744,16 +742,16 @@ print(count)`,o:[`7`,`10`,`5`,`2`],a:1,e:`על כל אחד מ-5 הסבבים ה�
 59:{q:`מה יודפס?`,c:`for letter in "abc":
     pass
 print(letter)`,o:[`a`,`c`,`abc`,`error`],a:1,e:`pass אומר "לא לעשות כלום". אחרי ה-loop, המשתנה letter שומר את הערך האחרון שקיבל: c.`},
-60:{q:`מה יודפס?`,c:`for i in range(3):
-    print("*" * (i + 1))`,o:[`*
-**
-***`,`***
-**
-*`,`*
-*
-*`,`
-*
-**`],a:0,e:`i עובר על 0, 1, 2, ומדפיסים i+1 כוכביות: 1, 2, 3. כל print יורד שורה.`},
+60:{q:`מה יודפס?`,c:`for i in range(1, 4):
+    for j in range(i):
+        print(j, end="")
+    print()`,o:[`0
+01
+012`,`1
+12
+123`,`012`,`0
+1
+2`],a:0,e:`בכל סיבוב של i, הלולאה הפנימית מדפיסה את j מ-0 עד i-1 באותה שורה, ואז print() יורד שורה. i=1: 0. ‏i=2: 01. ‏i=3: 012.`},
 61:{q:`מה יודפס?`,c:`pairs = [["x", 3], ["y", 1]]
 for letter, times in pairs:
     print(letter * times, end=" ")`,o:[`xxx y`,`x3 y1`,`x y`,`3 1`],a:0,e:`כל זוג מתפרק לאות ולמספר. "x" * 3 = "xxx", ‏"y" * 1 = "y".`},
@@ -772,31 +770,46 @@ print(nums, x)`,o:[`[6, 7] 5`,`[5, 6, 7] 8`,`[6, 7, 8] 5`,`[7] 5`],a:0,e:`pop(0)
 65:{q:`מה קורה?`,c:`nums = [1, 2, 3]
 nums.remove(5)`,o:[`כלום, אין 5 אז לא נמחק כלום`,`ValueError`,`מוחק את המקום 5`,`IndexError`],a:1,e:`remove מחפש ערך. 5 לא ברשימה, אז ValueError. (remove לא מקבל מספר מקום, זה pop.)`},
 66:{q:`מה יודפס?`,c:`nums = [3, 1, 2]
-nums.sort()
-print(nums)`,o:[`[3, 1, 2]`,`[1, 2, 3]`,`None`,`error`],a:1,e:`בניגוד ל-sorted, ה-method ‏.sort() משנה את הרשימה המקורית עצמה. אחריו nums ממוינת.`},
-67:{q:`מה יודפס?`,c:`grid = [[1, 2], [3, 4], [5, 6]]
-print(grid[2][1])`,o:[`3`,`6`,`5`,`4`],a:1,e:`הסוגר הראשון בוחר שורה: grid[2] היא [5, 6]. השני בוחר בתוכה: [1] הוא 6.`},
-68:{q:`מה יודפס?`,c:`a = ["x", "y"]
-b = [1, 2, 3, 4]
+new = sorted(nums)
+nums.append(0)
+print(new)
+print(nums)`,o:[`[0, 1, 2, 3] ואז [3, 1, 2, 0]`,`[1, 2, 3] ואז [3, 1, 2, 0]`,`[1, 2, 3] פעמיים`,`[1, 2, 3] ואז [0, 1, 2, 3]`],a:1,e:`sorted מחזיר רשימה חדשה ומשאיר את המקורית כמו שהיא. ה-0 נוסף רק ל-nums, אחרי שכבר נוצרה new.`},
+67:{q:`מה יודפס?`,c:`grid = [[1, 2], [3, 4]]
+grid.append([5, 6])
+grid.insert(0, [7, 8])
+print(grid[2][1])`,o:[`2`,`4`,`6`,`8`],a:1,e:`אחרי append ו-insert: [[7, 8], [1, 2], [3, 4], [5, 6]]. ‏grid[2] הוא [3, 4], ו-[1] בתוכו הוא 4.`},
+68:{q:`מה יודפס?`,c:`a = ["x", "y", "z"]
+b = [1, 2, 3]
+del a[0]
 for p, q in zip(a, b):
-    print(p, q)`,o:[`x 1, y 2`,`x 1, y 2, 3, 4`,`error`,`x 1, y 2, None 3, None 4`],a:0,e:`zip עוצר ברשימה הקצרה. יש רק שתי אותיות, אז רק שני זוגות.`},
-69:{q:`מה יודפס?`,c:`nums = [7, 3, 7, 7, 1]
-print(nums.index(7), nums.count(7))`,o:[`0 3`,`3 3`,`0 1`,`2 3`],a:0,e:`index מחזיר את המקום של ה-7 הראשון: 0. ‏count סופר את כל ה-7: שלושה.`},
+    print(p, q)`,o:[`x 1, y 2`,`y 1, z 2`,`y 2, z 3`,`error`],a:1,e:`אחרי del, a הוא ["y", "z"]. ‏zip מצמיד ראשון לראשון ועוצר ברשימה הקצרה: y 1, ‏z 2.`},
+69:{q:`מה יודפס?`,c:`nums = [7, 3, 7]
+nums.append(7)
+nums.insert(0, 3)
+print(nums.index(7), nums.count(7))`,o:[`0 3`,`1 3`,`1 2`,`2 3`],a:1,e:`הרשימה נהיית [3, 7, 3, 7, 7]. ה-7 הראשון במקום 1, ויש שלושה 7.`},
 70:{q:`מה יודפס?`,c:`grades = {"dana": 90, "noa": 80}
-print(grades.get("omer", 0) + grades.get("dana", 0))`,o:[`90`,`170`,`0`,`KeyError`],a:0,e:`omer לא קיים, אז get מחזיר את ברירת המחדל 0. ‏dana קיים: 90. ‏0 + 90 = 90.`},
+names = ["omer", "dana", "noa"]
+total = 0
+for n in names:
+    total = total + grades.get(n, 0)
+print(total)`,o:[`0`,`170`,`90`,`KeyError`],a:1,e:`get לא קורס על omer החסר, הוא מחזיר 0. אז 0 + 90 + 80 = 170.`},
 71:{q:`מה יודפס?`,c:`d = {"x": 1, "y": 2}
 d["x"] = d["x"] + 10
 print(d)`,o:[`{'x': 11, 'y': 2}`,`{'x': 1, 'y': 2, 'x': 11}`,`{'x': 10, 'y': 2}`,`error`],a:0,e:`d["x"] הוא 1, ועוד 10 זה 11, ושומרים בחזרה תחת אותו key. key קיים נדרס, לא נוסף שני.`},
 72:{q:`מה יודפס?`,c:`d = {"a": 1, "b": 2}
 print(2 in d, "b" in d)`,o:[`True True`,`False True`,`True False`,`False False`],a:1,e:`in על dictionary בודק רק keys. 2 הוא value, לא key, אז False. ‏"b" הוא key, אז True.`},
 73:{q:`מה יודפס?`,c:`items = [{"name": "pen", "qty": 3}, {"name": "cup", "qty": 1}]
-items[0]["qty"] = 5
-print(items[0]["qty"] + items[1]["qty"])`,o:[`4`,`6`,`8`,`error`],a:1,e:`items[0] הוא ה-dictionary של pen, והכמות שלו משתנה ל-5. ‏items[1]["qty"] הוא 1. ‏5 + 1 = 6.`},
+items.append({"name": "box", "qty": 2})
+items[1]["qty"] = 6
+print(items[1]["name"], items[1]["qty"], items[2]["name"])`,o:[`cup 6 cup`,`pen 6 box`,`cup 1 box`,`cup 6 box`],a:3,e:`items[1] הוא המילון של cup, ושם qty שונה ל-6. ‏items[2] הוא המילון החדש שנוסף בסוף: box.`},
 74:{q:`מה יודפס?`,c:`d = {"a": 1, "b": 2}
-del d["a"]
-print(d)`,o:[`{'b': 2}`,`{'a': 1}`,`{}`,`KeyError`],a:0,e:`כאן ה-key "a" קיים, אז del מוחק אותו (יחד עם הערך שלו) בלי שגיאה. נשאר רק b.`},
-75:{q:`מה יודפס?`,c:`nums = [1, 5, 8, 3]
-print([n * 2 for n in nums if n > 2])`,o:[`[10, 16, 6]`,`[2, 10, 16, 6]`,`[5, 8, 3]`,`[10, 16]`],a:0,e:`ה-if מסנן: 5, 8, 3 נכנסים (1 לא). כל אחד מוכפל ב-2: 10, 16, 6.`},
+try:
+    del d["c"]
+except KeyError:
+    print("nope")
+print(d)`,o:[`nope ואז {}`,`זה קורס`,`{'a': 1, 'b': 2} בלבד`,`nope ואז {'a': 1, 'b': 2}`],a:3,e:`אין מפתח c, אז del נותן KeyError, ה-except תופס ומדפיס nope. כלום לא נמחק, והמילון מודפס כמו שהיה.`},
+75:{q:`מה יודפס?`,c:`words = [" cat", "OX ", " Dog "]
+print([w.strip().lower() for w in words if len(w.strip()) > 2])`,o:[`['cat', 'ox', 'dog']`,`['cat', 'dog']`,`['cat']`,`['ox', 'dog']`],a:1,e:`התנאי בודק את האורך אחרי strip: cat ו-Dog באורך 3 עוברים, OX באורך 2 לא. מה שעובר נכנס אחרי strip ו-lower.`},
 76:{q:`מה יודפס?`,c:`nums = [1, 2, 3]
 print({n: n * n for n in nums if n != 2})`,o:[`{1: 1, 3: 9}`,`{1: 1, 2: 4, 3: 9}`,`[1, 9]`,`{1: 1, 9: 3}`],a:0,e:`בונים dictionary: ה-key הוא n וה-value הוא n*n. ה-if מסנן את 2.`},
 77:{q:`מה יודפס?`,c:`def add(a, b):
@@ -815,7 +828,7 @@ low, high = min_max([4, 9, 2])
 print(high - low)`,o:[`7`,`5`,`2`,`error`],a:0,e:`הפונקציה מחזירה שני ערכים: 2 ו-9. הם מתפרקים ל-low=2 ו-high=9. ‏9 - 2 = 7.`},
 81:{q:`מה יודפס?`,c:`nums = [1, 2, 3, 4]
 print(list(filter(lambda n: n > 2, nums)))`,o:[`[3, 4]`,`[1, 2]`,`[False, False, True, True]`,`2`],a:0,e:`filter שומר רק את הפריטים שה-lambda מחזירה עליהם True. רק 3 ו-4 גדולים מ-2.`},
-82:{q:`מה עושה «random.randint(1, 6)»?`,c:``,o:[`תמיד מחזיר 1`,`מחזיר מספר שלם אקראי מ-1 עד 6, כולל 6`,`מחזיר רשימה של 6 מספרים`,`מחזיר מספר עשרוני`],a:1,e:`randint מחזיר מספר שלם אקראי בטווח, ושני הקצוות כלולים. כמו קובייה. (שימו לב: ב-range הסוף לא כלול, ב-randint כן.)`},
+82:{q:`אתם מחסרים שני datetime ומקבלים פער. מה עושה «.total_seconds()» על הפער?`,c:``,o:[`הופך את הפער למספר אחד של שניות`,`מחזיר טקסט`,`מחזיר את התאריך של היום`,`error`],a:0,e:`חיסור של שני datetime נותן פער (timedelta). ‏total_seconds() הופך אותו למספר אחד, כדי שאפשר יהיה לחשב איתו.`},
 83:{q:`חבר שלכם קיבל את ה-notebook שלכם. ב-Colab שמתם את ה-API key בפאנל Secrets. מה הוא רואה?`,c:``,o:[`את ה-key בתוך הקוד`,`את הקוד, אבל לא את ה-key`,`כלום, הקובץ מוצפן`,`שגיאה כשהוא פותח`],a:1,e:`ה-Secret שמור בחשבון שלכם, לא בקובץ. החבר רואה את הקוד שקורא אותו (userdata.get), אבל לא את הערך עצמו.`},
 84:{q:`איך שומרים קובץ שייווצר ב-Colab כך שיהיה שם גם מחר?`,c:``,o:[`לשמור אותו ב-content`,`לשמור אותו בתיקייה של ה-Drive אחרי mount`,`לא לסגור את הדפדפן`,`לתת לו שם ארוך`],a:1,e:`רק מה שנשמר ל-Drive (או הורד למחשב) נשאר. content נמחק יחד עם ה-runtime.`},
 85:{q:`מה יודפס?`,c:`for n in range(6):
@@ -832,27 +845,27 @@ scores = [70, 95, 80]
 scores.sort()
 print(names[scores.index(80)])`,o:[`Omer`,`Noa`,`Dana`,`error`],a:1,e:`80 היה של Omer, אבל אחרי sort ‏scores הוא [70, 80, 95], ו-80 במקום 1. ‏names[1] הוא Noa. המיון שבר את הקשר בין הרשימות.`},
 88:{q:`מה יודפס?`,c:`temp = 30
-if temp >= 30:
+if temp > 30:
     print("hot")
 elif temp > 20:
-    print("warm")`,o:[`hot`,`warm`,`hot ו-warm`,`כלום`],a:0,e:`>= כולל את הגבול. 30 >= 30 נכון, אז hot, והשרשרת עוצרת.`},
-89:{q:`המשתמש מקליד abc. מה קורה?`,c:`n = 0
-try:
+    print("warm")`,o:[`hot`,`warm`,`hot ו-warm`,`כלום`],a:1,e:`30 לא גדול מ-30, אז התנאי הראשון False. ‏30 גדול מ-20, אז מודפס warm.`},
+89:{q:`המשתמש מקליד abc. מה קורה?`,c:`try:
     n = int(input("Number: "))
 except ValueError:
     print("bad")
-print(n)`,o:[`bad ואז 0`,`bad ואז קריסה`,`0`,`bad`],a:0,e:`הפעם n נוצר כבר בשורה הראשונה עם 0. ההמרה נכשלת, n לא משתנה, ו-print(n) מדפיס 0 בלי שגיאה.`},
-90:{q:`מה יודפס?`,c:`for n in [1, 2, 3, 4]:
-    if n == 2:
-        continue
+print(n + 1)`,o:[`bad ואז 1`,`bad, ואז זה קורס`,`bad ואז None`,`bad בלבד`],a:1,e:`int("abc") נכשל לפני ש-n קיבל ערך. ה-except מדפיס bad, אבל אז n לא קיים, ו-print(n + 1) קורס עם NameError.`},
+90:{q:`מה יודפס?`,c:`for n in [5, 8, 3, 9]:
+    if n == 3:
+        break
     print(n)
-print("end")`,o:[`1 ואז end`,`1, 3, 4 ואז end`,`1, 2, 3, 4 ואז end`,`end`],a:1,e:`continue מדלג רק על הסבב של 2, וה-loop ממשיך. אילו היה break, היה מודפס רק 1 ו-end.`},
+print("end")`,o:[`5, 8 ואז end`,`end בלבד`,`5, 8, 3, 9 ואז end`,`5, 8, 9 ואז end`],a:0,e:`break יוצא מהלולאה כשמגיעים ל-3, לפני ההדפסה שלו, ו-9 לא מגיע בכלל. אחרי הלולאה מודפס end.`},
 91:{q:`יש לכם קישור רגיל לקובץ באתר כלשהו באינטרנט (לא Drive). איזה כלי מתאים להוריד אותו ל-Colab?`,c:``,o:[`gdown`,`!wget`,`files.upload()`,`drive.mount()`],a:1,e:`wget הוא הכלי הכללי להורדה מכל קישור באינטרנט. gdown מיועד במיוחד ל-Google Drive.`},
 92:{q:`איפה הקובץ אחרי שזה רץ?`,c:`!wget https://example.com/data.csv`,o:[`ב-content`,`ב-Drive`,`במחשב שלכם`,`בשום מקום`],a:0,e:`wget, בדיוק כמו gdown, מוריד לתיקיית העבודה של Colab, שהיא content.`},
 93:{q:`פתחתם runtime חדש. מה צריך להריץ לפני שאפשר לקרוא קבצים מ-/content/drive/MyDrive?`,c:``,o:[`files.upload()`,`drive.mount("/content/drive")`,`os.listdir()`,`כלום`],a:1,e:`החיבור ל-Drive נמחק עם ה-runtime הקודם. ‏drive.mount מחבר אותו מחדש, ואז הנתיב קיים שוב.`},
 94:{q:`מה עושה «files.upload()»?`,c:``,o:[`שומר קובץ מ-Colab למחשב`,`פותח כפתור Choose Files ומעלה קובץ מהמחשב ל-content`,`שומר ל-Drive`,`מוחק קובץ`],a:1,e:`upload היא הדרך פנימה: מהמחשב שלכם ל-Colab. download היא הדרך החוצה.`},
 95:{q:`הקובץ נמצא ב-Drive שלכם ואתם רוצים לעבוד עליו ישירות שם ולשמור שם. מה הכי מתאים?`,c:``,o:[`files.upload()`,`drive.mount()`,`files.download()`,`!wget`],a:1,e:`mount מחבר את כל ה-Drive כתיקייה ב-Colab, כך שאפשר לקרוא ולשמור ישר שם. upload רק מעתיק עותק ל-content.`},
-96:{q:`מה עושה «del total»?`,c:``,o:[`מוחק קובץ בשם total`,`מוחק את ה-variable בשם total`,`מאפס את total ל-0`,`מוחק תיקייה`],a:1,e:`del מוחק משתנה (או פריט מרשימה, או key ממילון). קבצים מוחקים עם os.remove.`},
+96:{q:`מה זה עושה?`,c:`import os
+os.remove("/content/report.csv")`,o:[`מוחק את ה-variable report`,`מוחק את הקובץ report.csv מ-content`,`מעביר את הקובץ ל-Drive`,`מוחק את כל התיקייה content`],a:1,e:`os.remove מוחק קובץ אחד, בנתיב שנותנים לו. כאן זה הקובץ report.csv בתיקייה content.`},
 97:{q:`לאיזה כיוון זה מעתיק?`,c:`!cp "/content/drive/MyDrive/data.csv" data.csv`,o:[`מ-content ל-Drive`,`מ-Drive ל-content`,`מהמחשב ל-Drive`,`זה מוחק את הקובץ`],a:1,e:`cp מקבל קודם מקור ואז יעד. המקור הוא נתיב ב-Drive, והיעד הוא שם פשוט, כלומר content.`},
 98:{q:`ב-runtime חדש כתבתם «print(key)» בלי לטעון שוב את ה-secret. מה קורה?`,c:``,o:[`מודפס ה-key`,`NameError`,`מודפס None`,`Colab מבקש סיסמה`],a:1,e:`ה-secret עצמו שמור בחשבון, אבל המשתנה key נמחק עם ה-runtime הקודם. צריך להריץ שוב «key = userdata.get(...)».`},
 99:{q:`מה יודפס?`,c:`letters = ['p', 'q', 'r', 's', 't']
@@ -887,12 +900,13 @@ for name, p in prices.items():
     if p < 25:
         cheap.append(name)
 print(cheap, len(prices))`,o:[`['a', 'c'] 3`,`['a', 'c'] 2`,`['b'] 3`,`['a'] 3`],a:0,e:`a (5) ו-c (20) זולים מ-25. ה-loop רק קורא, אז prices עדיין עם 3 keys.`},
-104:{q:`מה יודפס?`,c:`cart = {'x': 1, 'y': 3}
-prices = {'x': 100}
+104:{q:`מה יודפס?`,c:`cart = {'x': 1, 'y': 3, 'z': 0}
+prices = {'x': 100, 'z': 50}
 total = 0
 for item in cart:
-    total = total + cart[item] * prices.get(item, 0)
-print(total)`,o:[`100`,`400`,`KeyError`,`0`],a:0,e:`x: ‏1 × 100 = 100. ל-y אין מחיר, אז get מחזיר 0, ו-3 × 0 = 0. סה״כ 100, בלי קריסה.`},
+    if cart[item] > 0:
+        total = total + cart[item] * prices.get(item, 0)
+print(total)`,o:[`100`,`400`,`KeyError`,`150`],a:0,e:`z מדולג כי הכמות 0. ל-y אין מחיר, אז get מחזיר 0. נשאר רק x: 1 × 100 = 100.`},
 105:{q:`מה יודפס?`,c:`for t in [35, 25, 10]:
     if t > 30:
         print('hot', end=' ')
